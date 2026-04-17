@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payne Plumbing Services | Olive Branch, MS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:#1a2332;background:#fff;line-height:1.6;overflow-x:hidden}
+
+/* TOP BAR */
+.top-bar{background:#1a2a4a;text-align:center;padding:8px 16px;font-size:0.78rem;color:rgba(255,255,255,0.82);letter-spacing:0.3px}
+.top-bar span{margin:0 10px}.top-bar .dot{color:#f5a623;margin:0 4px}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#1a2a4a 0%,#0e1d38 55%,#162240 100%);padding:60px 5% 68px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(45,100,220,0.18) 0%,transparent 65%),radial-gradient(ellipse at 20% 80%,rgba(240,90,26,0.08) 0%,transparent 50%)}
+.hero-content{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.hero h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;color:#fff;line-height:1.18;letter-spacing:-0.5px;margin-bottom:16px}
+.hero-sub{font-size:0.93rem;color:rgba(255,255,255,0.67);max-width:520px;margin:0 auto 28px;font-weight:400}
+.hero-btns{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-bottom:30px}
+.btn-orange{background:#f07a1a;color:#fff;border:none;cursor:pointer;padding:13px 26px;border-radius:6px;font-weight:700;font-size:0.93rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:background 0.2s,transform 0.15s;box-shadow:0 4px 18px rgba(240,122,26,0.35)}
+.btn-orange:hover{background:#ff8c30;transform:translateY(-1px)}
+.btn-outline{background:rgba(255,255,255,0.08);color:#fff;border:1.5px solid rgba(255,255,255,0.3);cursor:pointer;padding:13px 24px;border-radius:6px;font-weight:600;font-size:0.91rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;backdrop-filter:blur(6px)}
+.btn-outline:hover{border-color:#5b9cf6;background:rgba(91,156,246,0.14)}
+.hero-badges{display:flex;justify-content:center;gap:22px;flex-wrap:wrap}
+.hero-badge{display:flex;align-items:center;gap:7px;color:rgba(255,255,255,0.63);font-size:0.8rem;font-weight:500}
+
+/* STATS BAR */
+.stats-bar{background:#fff;border-bottom:1px solid #e8edf4;padding:22px 5%;display:flex;align-items:center;justify-content:center;gap:44px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-stars{color:#f5a623;font-size:1.05rem;letter-spacing:2px;margin-bottom:3px}
+.stat-label{font-size:0.73rem;color:#8a96a8;font-weight:500}
+.stat-num{font-size:1.55rem;font-weight:800;color:#1a2332;line-height:1.1}
+.stat-sub{font-size:0.72rem;color:#8a96a8;font-weight:500}
+.stat-div{width:1px;height:46px;background:#e8edf4}
+
+/* SECTIONS */
+section{padding:72px 5%}
+.eyebrow{display:block;font-size:0.71rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#4a7cf7;margin-bottom:10px;text-align:center}
+h2{font-size:clamp(1.65rem,3.5vw,2.3rem);font-weight:800;color:#1a2332;text-align:center;line-height:1.2;letter-spacing:-0.3px;margin-bottom:8px}
+.sec-sub{text-align:center;color:#6b7a8d;font-size:0.92rem;max-width:480px;margin:0 auto 48px}
+
+/* GALLERY */
+#gallery{padding:52px 5%;background:#fff}
+#gallery h2{margin-bottom:6px}
+.gallery-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.gal-item{border-radius:10px;overflow:hidden;aspect-ratio:4/3;position:relative;cursor:pointer;background:#0e1d38}
+.gal-item video,.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s}
+.gal-item:hover video,.gal-item:hover img{transform:scale(1.04)}
+.gal-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:2.8rem;transition:transform 0.4s}
+.gal-item:hover .gal-inner{transform:scale(1.06)}
+.gal-a{background:linear-gradient(135deg,#8b6914,#c4943c)}
+.gal-b{background:linear-gradient(135deg,#2d5a8e,#4a7fc1)}
+.gal-c{background:linear-gradient(135deg,#3a7a5c,#5aab88)}
+.gal-d{background:linear-gradient(135deg,#6b3a8a,#9b5cc4)}
+.gal-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(10,22,40,0.75) 0%,transparent 100%);padding:12px 14px;color:#fff;font-size:0.8rem;font-weight:600;opacity:0;transition:opacity 0.3s}
+.gal-item:hover .gal-caption{opacity:1}
+.gal-play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;background:rgba(255,255,255,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity 0.3s}
+.gal-item:hover .gal-play-btn{opacity:0}
+/* Jotform agent override — ensure it shows */
+#jotform-agent-container{z-index:99998 !important}
+
+/* SERVICES */
+#services{background:#f8fafd}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.svc-grid{grid-template-columns:1fr}}
+.svc-card{background:#fff;border-radius:12px;padding:24px 20px;border:1px solid #e8edf4;transition:transform 0.22s,box-shadow 0.22s;position:relative}
+.svc-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(10,22,40,0.1)}
+.svc-tag{display:inline-block;padding:3px 10px;border-radius:100px;font-size:0.67rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:12px}
+.t-hot{background:#fff0e6;color:#e06010}
+.t-pop{background:#e6f4ff;color:#1a7acc}
+.t-new{background:#edfaf2;color:#1a8a4a}
+.t-pro{background:#f3ebff;color:#7a30c4}
+.svc-icon{font-size:1.5rem;margin-bottom:11px;display:block}
+.svc-card h3{font-size:0.97rem;font-weight:700;color:#1a2332;margin-bottom:6px}
+.svc-card p{font-size:0.83rem;color:#6b7a8d;line-height:1.6}
+
+/* HOW IT WORKS */
+#hiw{background:#fff}
+.steps-row{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:8px}
+@media(max-width:680px){.steps-row{grid-template-columns:1fr;gap:22px}}
+.step-card{text-align:center;padding:8px 14px}
+.step-box{width:58px;height:58px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:1.4rem;font-weight:800;color:#fff}
+.sb1{background:linear-gradient(135deg,#4a7cf7,#2d5ae0)}
+.sb2{background:linear-gradient(135deg,#f07a1a,#e05a08)}
+.sb3{background:linear-gradient(135deg,#22b573,#0d9a5a)}
+.step-card h3{font-size:1rem;font-weight:700;color:#1a2332;margin-bottom:7px}
+.step-card p{font-size:0.84rem;color:#6b7a8d;line-height:1.6}
+
+/* TESTIMONIALS */
+#testimonials{background:#f8fafd}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.rev-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.rev-grid{grid-template-columns:1fr}}
+.rev-card{background:#fff;border-radius:12px;padding:22px 18px;border:1px solid #e8edf4}
+.rev-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px}
+.r-stars{color:#f5a623;font-size:0.9rem;letter-spacing:1.5px}
+.r-badge{font-size:0.67rem;font-weight:700;letter-spacing:0.8px;text-transform:uppercase;padding:3px 9px;border-radius:100px}
+.rb-v{background:#e6f4ff;color:#1a7acc}
+.rb-t{background:#fff8e6;color:#c47a00}
+.rb-l{background:#edfaf2;color:#1a8a4a}
+.rev-text{font-size:0.84rem;color:#3a4a5c;line-height:1.65;margin-bottom:14px;font-style:italic}
+.reviewer{display:flex;align-items:center;gap:9px}
+.r-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:0.8rem;flex-shrink:0}
+.r-name{font-size:0.83rem;font-weight:700;color:#1a2332}
+.r-date{font-size:0.71rem;color:#8a96a8}
+
+/* GUARANTEE */
+#guarantee{background:linear-gradient(135deg,#1a3a7a 0%,#0e2458 100%);padding:56px 5%;text-align:center}
+#guarantee h2{color:#fff;margin-bottom:6px}
+#guarantee .sec-sub{color:rgba(255,255,255,0.63);margin-bottom:42px}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:900px;margin:0 auto}
+@media(max-width:780px){.g-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:440px){.g-grid{grid-template-columns:1fr}}
+.g-item{background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.13);border-radius:12px;padding:22px 14px;transition:transform 0.2s}
+.g-item:hover{transform:translateY(-2px)}
+.g-icon{font-size:1.8rem;margin-bottom:9px}
+.g-item h3{font-size:0.92rem;font-weight:700;color:#fff;margin-bottom:5px}
+.g-item p{font-size:0.78rem;color:rgba(255,255,255,0.58);line-height:1.5}
+
+/* FINAL CTA */
+#final-cta{background:#fff;text-align:center;padding:80px 5%}
+#final-cta h2{margin-bottom:11px}
+#final-cta p{color:#6b7a8d;font-size:0.98rem;max-width:430px;margin:0 auto 34px}
+.final-btns{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+.btn-outline-dark{background:#f4f6fb;color:#1a2332;border:1.5px solid #dde4f0;cursor:pointer;padding:13px 24px;border-radius:6px;font-weight:600;font-size:0.91rem;display:inline-flex;align-items:center;gap:8px;transition:all 0.2s}
+.btn-outline-dark:hover{border-color:#4a7cf7;color:#2d5ae0}
+
+/* FOOTER */
+footer{background:#0e1d38;padding:34px 5%;text-align:center;color:rgba(255,255,255,0.43);font-size:0.81rem}
+footer strong{color:rgba(255,255,255,0.73)}
+.footer-phone{color:#f07a1a;font-weight:700;font-size:0.92rem;margin-top:5px}
+
+/* CHAT WIDGET */
+#chat-widget{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#chat-bubble{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#2d5ae0,#4a7cf7);box-shadow:0 4px 20px rgba(45,90,224,0.5);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 0.2s,box-shadow 0.2s;position:relative}
+#chat-bubble:hover{transform:scale(1.08);box-shadow:0 8px 28px rgba(45,90,224,0.6)}
+.notif{position:absolute;top:-3px;right:-3px;width:17px;height:17px;background:#f07a1a;border-radius:50%;border:2px solid #0e1d38;font-size:0.6rem;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+#chat-window{width:min(388px,calc(100vw - 40px));height:min(565px,calc(100vh - 110px));background:#fff;border-radius:16px;box-shadow:0 16px 52px rgba(10,22,40,0.22);display:none;flex-direction:column;overflow:hidden;border:1px solid #dde4f0;animation:slideUp 0.28s ease}
+#chat-window.open{display:flex}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.chat-hdr{background:linear-gradient(135deg,#1a2a4a,#0e1d38);padding:13px 17px;display:flex;align-items:center;gap:10px}
+.chat-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#2d5ae0,#4a7cf7);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;position:relative}
+.chat-dot{position:absolute;bottom:1px;right:1px;width:10px;height:10px;background:#22c55e;border-radius:50%;border:2px solid #0e1d38}
+.chat-hdr-info{flex:1}
+.chat-hdr-name{color:#fff;font-weight:700;font-size:0.9rem}
+.chat-hdr-status{color:rgba(255,255,255,0.52);font-size:0.72rem}
+.chat-close{background:transparent;border:none;cursor:pointer;color:rgba(255,255,255,0.43);font-size:1.15rem;width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:6px;transition:background 0.15s}
+.chat-close:hover{background:rgba(255,255,255,0.1);color:#fff}
+.chat-tabs{display:flex;border-bottom:1px solid #e8edf4;background:#fff}
+.chat-tab{flex:1;padding:9px 8px;font-size:0.73rem;font-weight:600;border:none;background:transparent;cursor:pointer;color:#8a96a8;transition:all 0.18s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.chat-tab.active{color:#2d5ae0;border-bottom-color:#2d5ae0}
+#chat-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
+#chat-messages::-webkit-scrollbar{width:3px}
+#chat-messages::-webkit-scrollbar-thumb{background:#e0e5ef;border-radius:3px}
+.msg{display:flex;gap:7px;max-width:90%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg-av{width:27px;height:27px;border-radius:50%;background:linear-gradient(135deg,#2d5ae0,#4a7cf7);display:flex;align-items:center;justify-content:center;font-size:0.72rem;flex-shrink:0;align-self:flex-end}
+.msg-bubble{padding:9px 13px;border-radius:15px;font-size:0.84rem;line-height:1.55}
+.msg.bot .msg-bubble{background:#f4f6fb;border:1px solid #e8edf4;color:#1a2332;border-bottom-left-radius:4px}
+.msg.user .msg-bubble{background:linear-gradient(135deg,#2d5ae0,#4a7cf7);color:#fff;border-bottom-right-radius:4px}
+.msg-time{font-size:0.65rem;color:#a0aab8;margin-top:3px;text-align:right}
+.typing-dots{display:flex;gap:4px;align-items:center;padding:9px 13px;background:#f4f6fb;border:1px solid #e8edf4;border-radius:15px;border-bottom-left-radius:4px}
+.typing-dots span{width:6px;height:6px;background:#a0aab8;border-radius:50%;animation:bounce 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:0.2s}
+.typing-dots span:nth-child(3){animation-delay:0.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+.chat-input-row{padding:11px 13px;border-top:1px solid #e8edf4;display:flex;gap:8px;align-items:flex-end;background:#fff}
+#chat-input{flex:1;border:1.5px solid #e0e5ef;border-radius:9px;padding:8px 12px;font-family:'Inter',sans-serif;font-size:0.86rem;outline:none;resize:none;max-height:88px;line-height:1.4;color:#1a2332;transition:border-color 0.18s}
+#chat-input:focus{border-color:#4a7cf7}
+#chat-send{width:37px;height:37px;border-radius:9px;background:linear-gradient(135deg,#2d5ae0,#4a7cf7);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;transition:transform 0.15s}
+#chat-send:hover{transform:scale(1.07)}
+#review-tab-content{flex:1;overflow-y:auto;padding:14px;display:none;flex-direction:column;gap:11px}
+#review-tab-content.active{display:flex}
+.rv-lbl{font-size:0.77rem;font-weight:600;color:#1a2332;margin-bottom:5px;display:block}
+.rv-ta{width:100%;border:1.5px solid #e0e5ef;border-radius:9px;padding:9px 12px;font-family:'Inter',sans-serif;font-size:0.83rem;resize:none;outline:none;color:#1a2332;line-height:1.5;height:84px;transition:border-color 0.18s}
+.rv-ta:focus{border-color:#4a7cf7}
+.rv-btn{background:linear-gradient(135deg,#2d5ae0,#4a7cf7);color:#fff;border:none;cursor:pointer;padding:10px 18px;border-radius:8px;font-family:'Inter',sans-serif;font-weight:700;font-size:0.9rem;transition:opacity 0.18s}
+.rv-btn:hover{opacity:0.9}
+.rv-result{background:#f4f6fb;border:1.5px solid #e0e5ef;border-radius:9px;padding:12px 13px;font-size:0.83rem;color:#1a2332;line-height:1.65;display:none}
+.rv-result.show{display:block}
+.rv-result-lbl{font-size:0.68rem;font-weight:700;color:#2d5ae0;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.copy-btn{margin-top:8px;background:transparent;border:1.5px solid #e0e5ef;color:#6b7a8d;cursor:pointer;padding:6px 12px;border-radius:6px;font-size:0.75rem;font-weight:600;transition:all 0.15s}
+.copy-btn:hover{border-color:#2d5ae0;color:#2d5ae0}
+/* NAVBAR */
+.navbar{
+  background:#0e1d38;
+  padding:0 5%;
+  height:66px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  position:sticky;top:0;z-index:200;
+}
+.nav-logo{
+  font-size:1.45rem;font-weight:800;color:#fff;
+  letter-spacing:0.5px;text-decoration:none;
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo .logo-icon{
+  width:36px;height:36px;border-radius:9px;
+  background:linear-gradient(135deg,#f07a1a,#ff8c30);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;flex-shrink:0;
+}
+.nav-logo .logo-text span{color:#f07a1a;}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color 0.18s}
+.nav-links a:hover{color:#fff}
+.nav-cta{
+  background:#f07a1a;color:#fff;
+  border:none;cursor:pointer;
+  padding:9px 20px;border-radius:6px;
+  font-weight:700;font-size:0.85rem;
+  text-decoration:none;
+  transition:background 0.18s;white-space:nowrap;
+}
+.nav-cta:hover{background:#ff8c30}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .navbar{padding:0 4%}
+  .nav-logo{font-size:1.2rem}
+}
+@media(max-width:768px){.gallery-strip{grid-template-columns:repeat(2,1fr)}.stats-bar{gap:20px}.stat-div{display:none}.hero h1{font-size:1.85rem}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🔧</div>
+    <div class="logo-text">PAYNE <span>PLUMBING</span></div>
+  </a>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#hiw">How It Works</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="tel:6623421770">📞 (662) 342-1770</a>
+  </div>
+  <a href="https://calendly.com/clientfacingae/30min" target="_blank" class="nav-cta">📅 Book Now</a>
+</nav>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span>✅ Available 24/7</span><span class="dot">•</span>
+  <span>⚡ Emergency Services All Day/Night</span><span class="dot">•</span>
+  <span>📍 Serving All of Olive Branch &amp; DeSoto County</span>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Expert Plumbing in Olive Branch &amp;<br>Surrounding Areas</h1>
+    <p class="hero-sub">Fast, reliable service when you need it. Mon–Fri 8 AM – 4:30 PM. Emergency calls welcome. Licensed professionals you can trust.</p>
+    <div class="hero-btns">
+      <a href="https://calendly.com/clientfacingae/30min" target="_blank" class="btn-orange">📅 Schedule Now</a>
+      <button class="btn-outline" onclick="openChat()">💬 Chat With Us Now</button>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Licensed &amp; Insured
+      </div>
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20,6 9,17 4,12"/></svg>
+        Better Top Service
+      </div>
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        20+ Years Experience
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-stars">★★★★</div>
+    <div class="stat-label">41 Reviews</div>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item">
+    <div class="stat-num">30<span style="font-size:0.95rem;font-weight:500">min</span></div>
+    <div class="stat-sub">Avg. Response</div>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item">
+    <div class="stat-num">20+</div>
+    <div class="stat-sub">Years in Mississippi</div>
+  </div>
+  <div class="stat-div"></div>
+  <div class="stat-item">
+    <div class="stat-num">100%</div>
+    <div class="stat-sub">Satisfaction Guaranteed</div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <span class="eyebrow">Our Work</span>
+  <h2>Professional Plumbing in Action</h2>
+  <div class="gallery-strip">
+
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=600" alt="Professional pipe repair">
+      <div class="gal-caption">Pipe Repair</div>
+    </div>
+
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1562159937-194305937c6a?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=600" alt="Plumbing fixture installation">
+      <div class="gal-caption">Fixture Installation</div>
+    </div>
+
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=600" alt="Leak detection service">
+      <div class="gal-caption">Leak Detection</div>
+    </div>
+
+    <div class="gal-item">
+      <img src="https://images.unsplash.com/photo-1596394723269-b2cbca4e6313?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb&w=600" alt="Water heater service">
+      <div class="gal-caption">Water Heater Service</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <span class="eyebrow">Our Services</span>
+  <h2>Expert Solutions for Every Plumbing Problem</h2>
+  <p class="sec-sub">From slow drains to burst pipes, our licensed plumbers arrive prepared to fix it right the first time.</p>
+  <div class="svc-grid">
+    <div class="svc-card">
+      <span class="svc-tag t-hot">🔥 HOT</span>
+      <span class="svc-icon">🚨</span>
+      <h3>Emergency Plumbing</h3>
+      <p>Burst pipe? Active flooding? We prioritize emergency calls and respond fast — 24/7. Every minute of water damage costs you money.</p>
+    </div>
+    <div class="svc-card">
+      <span class="svc-tag t-pop">💧 POPULAR</span>
+      <span class="svc-icon">🌊</span>
+      <h3>Drain Cleaning</h3>
+      <p>Slow drains warn of bigger blockages ahead. We clear them completely so you don't face the same problem twice next month.</p>
+    </div>
+    <div class="svc-card">
+      <span class="svc-tag t-new">⭐ NEW JOBS</span>
+      <span class="svc-icon">🔥</span>
+      <h3>Water Heater Repair</h3>
+      <p>No hot water is not an option. We repair and install water heaters same-day — traditional tank and tankless models both.</p>
+    </div>
+    <div class="svc-card">
+      <span class="svc-tag t-pro">🔍 PRECISION</span>
+      <span class="svc-icon">🔍</span>
+      <h3>Leak Detection</h3>
+      <p>Hidden leaks silently destroy your home and spike your water bill. We find leaks behind walls and under slabs fast.</p>
+    </div>
+    <div class="svc-card">
+      <span class="svc-tag t-hot">🔧 COMMON</span>
+      <span class="svc-icon">🔩</span>
+      <h3>Pipe Repair &amp; Replacement</h3>
+      <p>Cracked, corroded, or frozen pipes repaired properly. Pinhole leaks to full repiping — we handle it all with precision.</p>
+    </div>
+    <div class="svc-card">
+      <span class="svc-tag t-pop">🏠 POPULAR</span>
+      <span class="svc-icon">🚿</span>
+      <h3>Bathroom &amp; Kitchen Plumbing</h3>
+      <p>Upgrading fixtures or solving kitchen leaks — we install sinks, toilets, faucets, and showers with clean workmanship.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="hiw">
+  <span class="eyebrow">How It Works</span>
+  <h2>Getting Help Is Easy</h2>
+  <p class="sec-sub">Three simple steps from problem to fixed. No runaround, no surprises.</p>
+  <div class="steps-row">
+    <div class="step-card">
+      <div class="step-box sb1">1</div>
+      <h3>Contact Us</h3>
+      <p>Call us, chat with our AI assistant, or fill out our form. We're available 24/7 for emergencies and respond immediately.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-box sb2">2</div>
+      <h3>Get Your Free Quote</h3>
+      <p>We assess your situation and give you an upfront, no-surprise price before any work begins. You decide — no pressure.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-box sb3">3</div>
+      <h3>We Fix It Fast</h3>
+      <p>Our licensed plumbers show up on time, work efficiently, and leave your home clean. The job is done right — guaranteed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <span class="eyebrow">Testimonials</span>
+  <h2>Trusted by Hundreds of Homeowners</h2>
+  <p class="sec-sub">Real customers. Real results. See why Olive Branch trusts Payne Plumbing.</p>
+  <div class="rev-grid">
+    <div class="rev-card">
+      <div class="rev-top"><div class="r-stars">★★★★★</div><span class="r-badge rb-v">VERIFIED</span></div>
+      <p class="rev-text">"This company did an amazing job at a much cheaper price than the other company quoted, and in a much faster time. I will definitely be calling them for all my plumbing needs."</p>
+      <div class="reviewer"><div class="r-av" style="background:linear-gradient(135deg,#f07a1a,#e05a08)">CH</div><div><div class="r-name">Cristina H.</div><div class="r-date">3 years ago · Google</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-top"><div class="r-stars">★★★★★</div><span class="r-badge rb-t">TOP REVIEW</span></div>
+      <p class="rev-text">"I had a frozen pipe that burst. Called at 6:30 PM — plumbers were here next morning at 8:30, braving snow and ice. They got me fixed up. Payne Plumbing is awesome!"</p>
+      <div class="reviewer"><div class="r-av" style="background:linear-gradient(135deg,#2d5ae0,#4a7cf7)">JW</div><div><div class="r-name">Janet W.</div><div class="r-date">5 years ago · Google</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-top"><div class="r-stars">★★★★★</div><span class="r-badge rb-l">LOCAL GUIDE</span></div>
+      <p class="rev-text">"Jeremy came to my house after hours and fixed my leaking sink. He is very well mannered and professional. I will definitely recommend this company to everyone."</p>
+      <div class="reviewer"><div class="r-av" style="background:linear-gradient(135deg,#22b573,#0d9a5a)">AF</div><div><div class="r-name">Alicia F.</div><div class="r-date">7 years ago · Google</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-top"><div class="r-stars">★★★★★</div><span class="r-badge rb-v">VERIFIED</span></div>
+      <p class="rev-text">"Danny and his team are exceptional! Timely repairs and positive, professional service every single time. Highly recommend for any plumbing needs."</p>
+      <div class="reviewer"><div class="r-av" style="background:linear-gradient(135deg,#9b5cc4,#7a30c4)">WA</div><div><div class="r-name">Westbury Apts</div><div class="r-date">4 years ago · Google</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-top"><div class="r-stars">★★★★★</div><span class="r-badge rb-t">TOP REVIEW</span></div>
+      <p class="rev-text">"They stepped up gladly when two other local plumbing companies let me down completely. Professional, reliable, got the job done right. A+ all the way."</p>
+      <div class="reviewer"><div class="r-av" style="background:linear-gradient(135deg,#2d5ae0,#1a3aaa)">GC</div><div><div class="r-name">Greg C.</div><div class="r-date">4 years ago · Google</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-top"><div class="r-stars">★★★★★</div><span class="r-badge rb-l">LOCAL GUIDE</span></div>
+      <p class="rev-text">"A+ Plumbing company. Does great service. Stepped in quickly when I needed help most. Would absolutely recommend to anyone in the area."</p>
+      <div class="reviewer"><div class="r-av" style="background:linear-gradient(135deg,#f07a1a,#c45010)">RB</div><div><div class="r-name">Ronnie B.</div><div class="r-date">3 years ago · Google</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section id="guarantee">
+  <span class="eyebrow" style="color:rgba(255,255,255,0.58)">Our Promise</span>
+  <h2>Our Commitment to You</h2>
+  <p class="sec-sub">Every job backed by our word — and our license.</p>
+  <div class="g-grid">
+    <div class="g-item"><div class="g-icon">⚡</div><h3>Same-Day Service</h3><p>Most jobs scheduled the same day you call us.</p></div>
+    <div class="g-item"><div class="g-icon">💯</div><h3>Satisfaction Guaranteed</h3><p>Not happy? We make it right. No hassle.</p></div>
+    <div class="g-item"><div class="g-icon">🛡️</div><h3>Licensed &amp; Insured</h3><p>Every plumber fully licensed. Your home protected.</p></div>
+    <div class="g-item"><div class="g-icon">💳</div><h3>Upfront Pricing</h3><p>We quote before we start. Zero surprise invoices.</p></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="final-cta">
+  <h2>Don't Wait Until It Gets Worse.</h2>
+  <p>Plumbing problems don't fix themselves. Call or chat now — we're ready to help.</p>
+  <div class="final-btns">
+    <a href="tel:6623421770" class="btn-orange" style="font-size:0.97rem;padding:13px 28px">📞 Call (662) 342-1770</a>
+    <a href="https://calendly.com/clientfacingae/30min" target="_blank" class="btn-orange" style="font-size:0.97rem;padding:13px 28px;background:#2d5ae0;box-shadow:0 4px 18px rgba(45,90,224,0.35)">📅 Book Online</a>
+    <button class="btn-outline-dark" onclick="openChat()">💬 Chat With Our AI Now</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Payne Plumbing Services</strong><br>
+  8095 Industrial Dr, Olive Branch, MS 38654<br>
+  <div class="footer-phone">📞 (662) 342-1770</div>
+  <div style="margin-top:11px;opacity:0.33;font-size:0.74rem">© 2025 Payne Plumbing Services · Licensed &amp; Insured · All Rights Reserved</div>
+</footer>
+
+<!-- CHAT WIDGET -->
+<div id="chat-widget">
+  <div id="chat-window">
+    <div class="chat-tabs">
+      <button class="chat-tab active" onclick="switchTab('chat')">💬 Chat Assistant</button>
+      <button class="chat-tab" onclick="switchTab('review')">⭐ Review Reply</button>
+    </div>
+    <div class="chat-hdr">
+      <div class="chat-av">🔧<div class="chat-dot"></div></div>
+      <div class="chat-hdr-info">
+        <div class="chat-hdr-name">Payne Plumbing Assistant</div>
+        <div class="chat-hdr-status">Online · Replies in seconds</div>
+      </div>
+      <button class="chat-close" onclick="closeChat()">✕</button>
+    </div>
+    <div id="chat-messages"></div>
+    <div class="chat-input-row" id="chat-input-row">
+      <textarea id="chat-input" placeholder="Type your message…" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button id="chat-send" onclick="sendMessage()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>
+      </button>
+    </div>
+    <div id="review-tab-content">
+      <div>
+        <label class="rv-lbl">Paste a customer review below:</label>
+        <textarea class="rv-ta" id="review-input" placeholder="e.g. 'Great service! The plumber was on time and fixed everything quickly.'"></textarea>
+      </div>
+      <button class="rv-btn" onclick="generateReviewResponse()">✨ Generate Professional Response</button>
+      <div id="review-result" class="rv-result">
+        <div class="rv-result-lbl">Your Response</div>
+        <div id="review-result-text"></div>
+        <button class="copy-btn" onclick="copyReview()">📋 Copy Response</button>
+      </div>
+    </div>
+  </div>
+  <button id="chat-bubble" onclick="toggleChat()" title="Chat with us">
+    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.3"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span class="notif">1</span>
+  </button>
+</div>
+
+<script>
+// ── STATE ─────────────────────────────────────────────────────────────────
+let chatHistory=[],chatOpen=false,greeted=false;
+let leadData={name:'',phone:'',service:''};
+let bookingStage=null;
+const CALENDLY='https://calendly.com/clientfacingae/30min';
+
+const SYS=`You are a warm, professional AI assistant for Payne Plumbing Services — 8095 Industrial Dr, Olive Branch, MS 38654. Phone: (662) 342-1770. Hours: Mon–Fri 8 AM–4:30 PM. Emergency after-hours available by phone.
+
+SERVICES: Emergency plumbing, drain cleaning, water heater repair/install, leak detection, pipe repair/replacement, bathroom & kitchen plumbing, fixture installation.
+SERVICE AREA: Olive Branch, Southaven, Horn Lake, Hernando, and surrounding DeSoto County MS.
+PRICING: Always upfront before work starts. No hidden fees. Credit cards and NFC/mobile pay accepted.
+
+EMERGENCY RULE: If customer mentions burst pipe, active flooding, sewage backup, or no hot water → immediately say: "⚠️ This is an emergency! Please call us RIGHT NOW at (662) 342-1770 — we'll dispatch someone immediately."
+
+APPOINTMENT SCHEDULING: When a customer wants to book, the system handles the data collection step-by-step and then provides a Calendly link. You don't need to collect info yourself — just be helpful and conversational otherwise.
+
+Keep responses to 2–3 sentences. Friendly, reassuring, action-oriented.`;
+
+// ── CHAT UI ────────────────────────────────────────────────────────────────
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chat-window').classList.toggle('open',chatOpen);
+  document.querySelector('.notif').style.display='none';
+  if(chatOpen&&!greeted){
+    greeted=true;
+    setTimeout(()=>appendMessage('bot',
+      "Hi! 👋 I'm the Payne Plumbing AI assistant. I can answer questions about our services or <strong>schedule an appointment for you right now</strong>. What can I help you with today?"
+    ),320);
+  }
+}
+function openChat(){if(!chatOpen)toggleChat();}
+function closeChat(){chatOpen=false;document.getElementById('chat-window').classList.remove('open');}
+
+function appendMessage(role,html){
+  const c=document.getElementById('chat-messages');
+  const now=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const d=document.createElement('div');d.className=`msg ${role}`;
+  d.innerHTML=`${role==='bot'?'<div class="msg-av">🔧</div>':''}<div><div class="msg-bubble">${html}</div><div class="msg-time">${now}</div></div>${role==='user'?'<div class="msg-av" style="background:linear-gradient(135deg,#f07a1a,#e05a08)">👤</div>':''}`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function showTyping(){
+  const c=document.getElementById('chat-messages');
+  const d=document.createElement('div');d.className='msg bot';d.id='typing-indicator';
+  d.innerHTML='<div class="msg-av">🔧</div><div class="typing-dots"><span></span><span></span><span></span></div>';
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+function hideTyping(){const e=document.getElementById('typing-indicator');if(e)e.remove();}
+
+function showBookingButton(){
+  const c=document.getElementById('chat-messages');
+  const d=document.createElement('div');d.className='msg bot';
+  d.innerHTML=`<div class="msg-av">🔧</div><div><div class="msg-bubble">
+    ✅ All set, <strong>${leadData.name}</strong>! Here's your booking summary:<br><br>
+    👤 <strong>Name:</strong> ${leadData.name}<br>
+    📞 <strong>Phone:</strong> ${leadData.phone}<br>
+    🔧 <strong>Service:</strong> ${leadData.service}<br><br>
+    Click below to pick your date &amp; time — takes 30 seconds:<br><br>
+    <a href="${CALENDLY}" target="_blank"
+      style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#f07a1a,#ff8c30);color:#fff;padding:13px 22px;border-radius:8px;font-weight:700;font-size:0.9rem;text-decoration:none;box-shadow:0 3px 14px rgba(240,122,26,0.38);margin:4px 0 8px;">
+      📅 Choose Your Appointment Time →
+    </a><br>
+    <span style="font-size:0.77rem;color:#6b7a8d;">You'll get a confirmation email after booking. Questions? Call <strong>(662) 342-1770</strong>.</span>
+  </div><div class="msg-time">${new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div></div>`;
+  c.appendChild(d);c.scrollTop=c.scrollHeight;
+}
+
+// ── SEND HANDLER ───────────────────────────────────────────────────────────
+async function sendMessage(){
+  const input=document.getElementById('chat-input');
+  const text=input.value.trim();if(!text)return;
+  input.value='';input.style.height='auto';
+  appendMessage('user',text);
+  const lo=text.toLowerCase();
+
+  // ── BOOKING FLOW ──────────────────────────────────────────────────────
+  if(!bookingStage&&(lo.includes('book')||lo.includes('schedule')||lo.includes('appoint')||lo.includes('set up')||lo.includes('come out'))){
+    bookingStage='name';
+    chatHistory.push({role:'user',content:text});
+    appendMessage('bot',"I'd love to get you on the calendar! 😊 First, can I get your <strong>full name</strong>?");
+    return;
+  }
+  if(bookingStage==='name'){
+    leadData.name=text.trim();bookingStage='phone';
+    chatHistory.push({role:'user',content:text});
+    appendMessage('bot',`Thanks, <strong>${leadData.name}</strong>! What's the best <strong>phone number</strong> to reach you?`);
+    return;
+  }
+  if(bookingStage==='phone'){
+    leadData.phone=text.trim();bookingStage='service';
+    chatHistory.push({role:'user',content:text});
+    appendMessage('bot',`Got it! Last question — what <strong>plumbing service</strong> do you need?<br><span style="font-size:0.8rem;color:#6b7a8d;display:block;margin-top:4px;">e.g. drain cleaning · water heater · leak detection · pipe repair · emergency · fixture install</span>`);
+    return;
+  }
+  if(bookingStage==='service'){
+    leadData.service=text.trim();bookingStage='done';
+    chatHistory.push({role:'user',content:text});
+    showBookingButton();
+    chatHistory.push({role:'assistant',content:`Lead captured: ${leadData.name}, ${leadData.phone}, ${leadData.service}. Calendly link provided.`});
+    return;
+  }
+  // ── END BOOKING FLOW ──────────────────────────────────────────────────
+
+  // General AI conversation
+  chatHistory.push({role:'user',content:text});
+  showTyping();
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYS,messages:chatHistory})
+    });
+    const data=await res.json();
+    const reply=data.content?.[0]?.text||"Please call us at (662) 342-1770!";
+    hideTyping();appendMessage('bot',reply);
+    chatHistory.push({role:'assistant',content:reply});
+  }catch(e){
+    hideTyping();
+    appendMessage('bot','Connection issue right now. Please call <strong>(662) 342-1770</strong> — we\'re standing by to help!');
+  }
+}
+
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
+function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,88)+'px';}
+function switchTab(tab){
+  document.querySelectorAll('.chat-tab').forEach((t,i)=>t.classList.toggle('active',(i===0&&tab==='chat')||(i===1&&tab==='review')));
+  document.getElementById('chat-messages').style.display=tab==='chat'?'flex':'none';
+  document.getElementById('chat-input-row').style.display=tab==='chat'?'flex':'none';
+  document.getElementById('review-tab-content').classList.toggle('active',tab==='review');
+}
+
+// ── REVIEW RESPONDER ───────────────────────────────────────────────────────
+async function generateReviewResponse(){
+  const review=document.getElementById('review-input').value.trim();
+  if(!review){alert('Please paste a review first.');return;}
+  const btn=document.querySelector('.rv-btn');btn.textContent='⏳ Generating…';btn.disabled=true;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,
+        messages:[{role:'user',content:`Write a professional Google review response for Payne Plumbing Services, Olive Branch MS. Review: "${review}". POSITIVE: thank sincerely, reinforce trust, invite back. NEGATIVE: acknowledge, apologize, offer to resolve at (662) 342-1770. 3–4 sentences max. Sign off: The Payne Plumbing Team. Respond with ONLY the text.`}]
+      })
+    });
+    const data=await res.json();
+    const text=data.content?.[0]?.text||'Unable to generate.';
+    document.getElementById('review-result-text').textContent=text;
+    document.getElementById('review-result').classList.add('show');
+  }catch(e){alert('Connection error.');}
+  btn.textContent='✨ Generate Professional Response';btn.disabled=false;
+}
+function copyReview(){
+  navigator.clipboard.writeText(document.getElementById('review-result-text').textContent)
+    .then(()=>{const b=document.querySelector('.copy-btn');b.textContent='✅ Copied!';setTimeout(()=>b.textContent='📋 Copy Response',2000);});
+}
+</script>
+
+<!-- ═══ JOTFORM AI EMPLOYEE ═══ -->
+<!-- This is your primary AI agent — it handles chat + appointment scheduling -->
+<script src='https://cdn.jotfor.ms/agent/embedjs/019d98ef5e5d749faa3a93ed8a8600faf5e5/embed.js'></script>
+<script>
+// Force Jotform agent visible after load
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    // Try common Jotform agent container selectors
+    var selectors = [
+      '#jotform-agent-container',
+      '.jotform-agent-widget',
+      '[id^="jotform-agent"]',
+      '[class*="jotform-agent"]',
+      'iframe[src*="jotfor.ms"]'
+    ];
+    selectors.forEach(function(sel) {
+      var el = document.querySelector(sel);
+      if (el) {
+        el.style.display = 'block';
+        el.style.visibility = 'visible';
+        el.style.opacity = '1';
+        el.style.zIndex = '99998';
+      }
+    });
+  }, 2000);
+});
+</script>
+
+</body>
+</html>
